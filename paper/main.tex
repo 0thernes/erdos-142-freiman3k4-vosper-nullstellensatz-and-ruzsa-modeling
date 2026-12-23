@@ -1,0 +1,281 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces,hyphens]{url}
+\def\UrlBreaks{\do\/\do-\do\_\do\.\do\:}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{{\normalfont\footnotesize\ttfamily\nolinkurl{#1}}}
+\raggedbottom
+\emergencystretch=2.2em
+
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\AG}{\mathrm{AG}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Inverse Additive Theory, Polynomial Method, Ovals, and Positional Games]{Multivariate Nullstellensatz, Chevalley--Warning, and EGZ,\\ Freiman \texorpdfstring{$3k-4$}{3k-4}, Vosper--Kneser, Ruzsa Modeling, All-Prime Ovals,\\ and Positional-Game Phase Inversions in Zero-Mathlib Lean~4}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Not peer reviewed; AI-assisted formalization, machine-checked by Lean~4.36.0. Erd\H{o}s \#142 (\$10{,}000) remains open. Code: \url{https://github.com/0thernes/erdos-142-freiman3k4-vosper-nullstellensatz-and-ruzsa-modeling}.}
+
+\subjclass[2020]{Primary 11B30, 11B25; Secondary 05B25, 05D10, 11P70, 68V20, 91A46}
+\keywords{Erd\H{o}s Problem 142, Combinatorial Nullstellensatz, Chevalley--Warning, Freiman $3k-4$, Vosper theorem, Kneser theorem, Ruzsa modeling, additive energy, affine ovals, Maker--Breaker games, Lean 4}
+
+\begin{document}
+
+\begin{abstract}
+We present a self-contained, zero-Mathlib Lean~4 (\code{v4.36.0}) formalization ($11$ files, $12{,}619$ lines, $314$ theorems, $448$ declarations; zero \code{sorry}, zero \code{admit}, zero \code{native_decide}) verifying four foundational pillars of additive combinatorics, finite geometry, and positional game theory surrounding Erd\H{o}s Problem \#142 (which remains open worldwide):
+\begin{enumerate}
+  \item \emph{Polynomial Method and Zero-Sum Combinatorics:} Alon's multivariate Combinatorial Nullstellensatz~\cite{Alon1999} for every prime $p$ and dimension $n$, yielding Cauchy--Davenport~\cite{Davenport1935}, the Dias da Silva--Hamidoune / Alon--Nathanson--Ruzsa Erd\H{o}s--Heilbronn restricted sumset bound $|A \hat{+} A| \ge \min(p, 2|A|-3)$~\cite{DiasDaSilvaHamidoune1994,AlonNathansonRuzsa1995}, Chevalley--Warning count divisibility and second-root existence for all polynomial systems~\cite{Chevalley1935,Warning1935}, and the Erd\H{o}s--Ginzburg--Ziv theorem for every integer $n \ge 1$~\cite{ErdosGinzburgZiv1961}.
+  \item \emph{Inverse Additive Number Theory:} Pollard's $t$-fold sumset theorem~\cite{Pollard1974}, Vosper's inverse Cauchy--Davenport classification~\cite{Vosper1956} for all primes $p$, Kneser's addition theorem~\cite{Kneser1953} for every finite cyclic group $\ZZ/m\ZZ$ via DeVos's convergent-descent proof~\cite{DeVos2013}, and Freiman's $3k-4$ theorem over $\ZZ$~\cite{Freiman1959,Freiman1973}.
+  \item \emph{Ruzsa Modeling and Higher Additive Energies:} Ruzsa's all-$s$ modeling lemma over $\ZZ$~\cite{Ruzsa1994}, universal $k$-AP-free transfer for all $k\ge 3$ and $s\ge k-1$ without coprimality restrictions, the Katz--Koester sumset-intersection energy boost~\cite{KatzKoester2010}, the Schoen--Shkredov all-$k$ higher-energy hierarchy ($E_2, E_3, E_4, E_k$)~\cite{SchoenShkredov2013}, and an explicit \code{REDUCTION_ONLY} bridge reducing integer $3$-AP-free density bounds to cyclic $\ZZ/M\ZZ$ bounds.
+  \item \emph{All-Prime Affine Ovals and Positional-Game Phase Inversions:} The exact arc number $\mathrm{arc}(\AG(2,p))=p+1$~\cite{Bose1947,Segre1955} and Qvist's tangent parity theorem~\cite{Qvist1952} for every odd prime $p\ge 3$ (contrasted with the $4$-point hyperoval in $\AG(2,2)$), a general formalization of the Hales--Jewett / Beck Combinatorial Pairing Strategy Theorem~\cite{HalesJewett1963,Beck2008}, and pure-kernel winning-strategy certifications establishing $M_{\mathrm{BF}}(3)=10$, non-monotonic cyclic $4$-AP Breaker-first inversion ($\ZZ/7\ZZ \to \ZZ/8\ZZ \to \ZZ/9\ZZ$), and a triple phase inversion and density paradox separating the $4$-AP orbit $\{0,1,2,3\}$ from the Fano-complement skewed orbit $\{0,1,2,4\}$ across $\ZZ/7\ZZ$, $\ZZ/8\ZZ$, and $\ZZ/9\ZZ$.
+\end{enumerate}
+Six sharp adversarial boundary controls prove that the key hypotheses across all four pillars cannot be relaxed by margin~$1$. All $40$ audited declarations in \code{VerifyAxioms.lean} depend strictly on \code{[propext, Classical.choice, Quot.sound]}, pass \code{leanchecker --fresh}, and are independently cross-checked by an AST-audited zero-float Python oracle with live kernel tamper rejection.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Epistemic Boundaries}
+
+Erd\H{o}s Problem \#142 (\$10{,}000) asks for an asymptotic formula for $r_k(N)$, the maximum size of a subset of $\{1,\dots,N\}$ containing no $k$-term arithmetic progression ($k$-AP). Recent landmarks---Kelley and Meka's quasipolynomial upper bound for $r_3(N)$~\cite{KelleyMeka2023} and Leng, Sah, and Sawhney's improved bounds for $r_k(N)$~\cite{LengSahSawhney2024}---rely heavily on a deep structural infrastructure: inverse sumset theorems, Freiman isomorphisms and Ruzsa modeling lemmas, higher additive energies $E_k(A)$, polynomial-method non-vanishing theorems, and finite-geometric obstructions.
+
+\textbf{Honest Epistemic Boundary.} \emph{Erd\H{o}s Problem \#142 remains open worldwide.} Nothing in this paper claims to solve Erd\H{o}s Problem \#142 or to retire any open problem in the broader $1{,}900$-problem Mega-Atlas ($0/1{,}900$ retired). All classical theorems formalized in Pillars~1--4A are strictly credited to their original discoverers~\cite{Alon1999,Davenport1935,DiasDaSilvaHamidoune1994,AlonNathansonRuzsa1995,Chevalley1935,Warning1935,ErdosGinzburgZiv1961,Pollard1974,Vosper1956,Kneser1953,DeVos2013,Freiman1959,Ruzsa1994,KatzKoester2010,SchoenShkredov2013,Bose1947,Qvist1952,Segre1955,HalesJewett1963,Beck2008}. Our new contributions are: (i)~a unified, $100\%$ zero-Mathlib Lean~4.36.0 mechanization of all four structural pillars together with six exact margin-$1$ sharpness controls; (ii)~the coprimality-free universal $k$-AP-free Ruzsa transfer lemma (\code{ruzsa_model_preserves_kAP_free}); and (iii)~pure-kernel exact positional-game phase-inversion theorems, notably the $\ZZ/7\ZZ$--$\ZZ/8\ZZ$--$\ZZ/9\ZZ$ triple phase inversion and $\ZZ/8\ZZ$ density paradox separating $4$-APs from skewed Fano-complement orbits.
+
+\begin{table}[ht]
+\centering
+\caption{Architecture of the zero-Mathlib Lean~4.36.0 suite ($11$ files, $12{,}619$ lines, $314$ theorems, $448$ declarations; zero \code{sorry}, zero \code{native_decide}).}
+\label{tab:suite}
+\footnotesize
+\begin{tabular}{@{}lrr>{\RaggedRight\arraybackslash}p{7.4cm}@{}}
+\toprule
+Module & Lines & Thms & Headline Machine-Checked Results \\
+\midrule
+\code{Core.lean} & $763$ & $52$ & Primality, \code{egcd}/\code{modInv}, Euclid's lemma, binomials, Fermat, list CS \\
+\code{NullstellensatzCW.lean} & $2{,}927$ & $92$ & Alon CNS ($\forall p,n$), CD, Erd\H{o}s--Heilbronn, Chevalley--Warning, all-$n$ EGZ \\
+\code{FreimanVosperPollard.lean} & $4{,}786$ & $63$ & Pollard $t$-fold, Vosper ($\forall p$), Kneser ($\forall m$, DeVos), Freiman $3k-4$ ($\ZZ$) \\
+\code{RuzsaModelingAndEnergy.lean} & $1{,}236$ & $23$ & Ruzsa all-$s$ modeling, all-$k$ transfer, Katz--Koester, Shkredov $E_k$, bridge \\
+\code{GameCerts.lean} & $77$ & $0$ & $18$ compact pure-kernel strategy trees ($578$ total nodes; pairing/double-threat) \\
+\code{AffineOvalsAndPositionalGames.lean} & $2{,}160$ & $66$ & $\mathrm{arc}(\AG(2,p))=p+1$ \& Qvist ($\forall$ odd $p$), $\AG(2,2)$, Pairing Thm, phase flips \\
+\code{NonVacuityAndControls.lean} & $310$ & $6$ & Six exact margin-$1$ sharpness counterexamples \& 4-pillar non-vacuity \\
+\code{Challenge}/\code{Solution}/\code{VerifyAxioms} & $360$ & $12$ & Palomar \code{C1}--\code{C4} specification, discharge, and $40$-decl axiom audit \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Pillar 1: Multivariate Combinatorial Nullstellensatz, Chevalley--Warning, and Erd\H{o}s--Ginzburg--Ziv}
+
+In \code{InverseFrontier/NullstellensatzCW.lean} ($2{,}927$ lines), multivariate polynomials over $\Fp$ are represented inductively by dimension as \code{MPoly 0 := const Nat} and \code{MPoly (n + 1) := poly (List (MPoly n))}, with exact coefficient extraction \code{mCoeff p f e}, Horner evaluation \code{mEval p f v}, and total-degree predicate \code{mDegLe p f d}.
+
+\begin{theorem}[Multivariate Combinatorial Nullstellensatz~\cite{Alon1999}]
+Let $p$ be prime, $n \in \NN$, $f \in \Fp[x_0,\dots,x_{n-1}]$, $t : \mathrm{Fin}\,n \to \NN$, and $S_0,\dots,S_{n-1}$ be finite lists of integers whose reductions modulo $p$ are pairwise distinct with $t_i < |S_i|$ for all $i$. If $\deg(f) \le \sum_i t_i$ and the coefficient of $\prod_i x_i^{t_i}$ in $f$ is nonzero modulo $p$, then there exists $v \in \prod_i S_i$ such that $f(v) \not\equiv 0 \pmod p$. (Formalized as \code{multivariate_combinatorial_nullstellensatz}.)
+\end{theorem}
+
+The proof proceeds by induction on $n$ via univariate polynomial division by $g_i(x) = \prod_{s \in S_i}(x - s)$ and coefficient-extraction invariance across monomial degrees, avoiding any external commutative-algebra library. From this single engine we derive three classical corollaries:
+\begin{enumerate}
+  \item \textbf{Cauchy--Davenport:} For nonempty $A,B \subseteq \Fp$, $|A+B| \ge \min(p, |A|+|B|-1)$, applying the Nullstellensatz to $\prod_{c \in C}(x+y-c)$~\cite{Davenport1935} (\code{cauchy_davenport_via_nullstellensatz}).
+  \item \textbf{Erd\H{o}s--Heilbronn:} For distinct-size $A,B \subseteq \Fp$, $|A \hat{+} B| \ge \min(p, |A|+|B|-2)$; for any $A \subseteq \Fp$, $|\{a+b : a,b\in A,\, a\not\equiv b\}| \ge \min(p, 2|A|-3)$~\cite{DiasDaSilvaHamidoune1994,AlonNathansonRuzsa1995} (\code{erdos_heilbronn_distinct_sets} and \code{erdos_heilbronn_restricted_sumset}). The binomial non-vanishing step uses the exact identity $a\binom{a+b}{a} = (a+b)\binom{a+b-1}{a-1}$ proved in \code{Core.lean}.
+  \item \textbf{Chevalley--Warning and Erd\H{o}s--Ginzburg--Ziv:} By the power-sum lemma $\sum_{x=0}^{p-1} x^k \equiv 0 \pmod p$ for $k < p - 1$ (proved via existence of a non-root of $x^k - 1$), the zero-set cardinality of any system $f_1,\dots,f_r \in \Fp[x_1,\dots,x_n]$ with $\sum_j \deg(f_j) < n$ is divisible by $p$~\cite{Chevalley1935,Warning1935} (\code{chevalley_warning_count_dvd} and \code{chevalley_warning_all_degree_system}). Applying this to $f_1(\vec{x}) = \sum_{i=1}^{2p-1} a_i x_i^{p-1}$ and $f_2(\vec{x}) = \sum_{i=1}^{2p-1} x_i^{p-1}$ over $\Fp^{2p-1}$ yields EGZ for every prime $p$, and multiplicative sublist-block induction lifts the theorem to \emph{every} integer $n \ge 1$~\cite{ErdosGinzburgZiv1961} (\code{erdos_ginzburg_ziv_all_n}).
+\end{enumerate}
+
+\section{Pillar 2: Pollard, Vosper, Kneser (DeVos Descent), and Freiman's \texorpdfstring{$3k-4$}{3k-4} Theorem}
+
+In \code{InverseFrontier/FreimanVosperPollard.lean} ($4{,}786$ lines), we represent subsets of $\ZZ/m\ZZ$ as indicator functions $A : \NN \to \mathrm{Bool}$ with exact cardinality \code{cardZ m A}, representation count \code{sumRepZ m A B x}, sumset \code{sumsetZ m A B}, and stabilizer \code{stabZ m S}.
+
+\begin{theorem}[Pollard's $t$-Fold Sumset Theorem~\cite{Pollard1974}]
+For every prime $p$, subsets $A,B \subseteq \ZZ/p\ZZ$, and $1 \le t \le \min(|A|,|B|)$,
+\[
+  t \cdot \min(p,\, |A| + |B| - t) \;\le\; \sum_{x \in \ZZ/p\ZZ} \min\bigl(t,\, r_{A+B}(x)\bigr).
+\]
+(Formalized as \code{pollard_t_fold_sumset}.)
+\end{theorem}
+
+The Lean proof implements the exact Dyson $e$-transform $(A, B) \mapsto (A \cup (B+e),\, B \cap (A-e))$, establishing the exact representation conservation lemma \code{dyson_sumRepZ_exact} pointwise before inducting on $|B|$.
+
+\begin{theorem}[Vosper's Inverse Cauchy--Davenport Theorem~\cite{Vosper1956}]
+Let $p$ be prime and $A, B \subseteq \ZZ/p\ZZ$ satisfy $|A|\ge 2$, $|B|\ge 2$, and $|A+B| = |A| + |B| - 1 \le p - 2$. Then there exist $a_0, b_0 < p$ and $1 \le d < p$ such that both $A$ and $B$ are arithmetic progressions in $\ZZ/p\ZZ$ with the \emph{same} common difference $d$. (Formalized as \code{vosper_inverse_cauchy_davenport}.)
+\end{theorem}
+
+Our formalization proves Vosper by induction on $|B|$, separating $|B|=2$ (direct step characterization \code{isAPZ_of_add_step_plus_one}) from $|B|\ge 3$ using an interior shift $x$ where $B' = B \setminus \{x\}$ preserves the tight sumset relation, plus the complement-duality reflection when $|A+B|=p-2$.
+
+\begin{theorem}[Kneser's Addition Theorem for All Cyclic Groups~\cite{Kneser1953,DeVos2013}]
+For every modulus $m \ge 1$ and nonempty $A, B \subseteq \ZZ/m\ZZ$, letting $H = \mathrm{stab}_{\ZZ/m\ZZ}(A+B)$,
+\[
+  |A + H| + |B + H| \;\le\; |A + B| + |H|.
+\]
+(Formalized as \code{kneser_zmod}.)
+\end{theorem}
+
+Rather than appealing to heavy quotient-group APIs, we formalize Matt DeVos's convergent-descent proof~\cite{DeVos2013} directly on $\ZZ/m\ZZ$ by induction on $|A+B| + |A|$: choosing a minimal proper coset shift $b_0 \in B$ such that $A + b_0 \not\subseteq A + B$, applying Dyson's transform to produce $(A', B')$ with strictly smaller measure, analyzing the stabilizer $H' = \mathrm{stab}(A'+B')$ via explicit subgroup structure \code{subgroup_zmod_structure} and coset counting \code{cardZ_add_subgroup_eq_mul_proj}, and closing the residual case via a second convergent shift.
+
+\begin{theorem}[Freiman's $3k-4$ Theorem over $\ZZ$~\cite{Freiman1959,Freiman1973}]
+Let $A \subset \ZZ$ be a finite nodup list with $k = |A| \ge 2$, and let $S \subset \ZZ$ cover $A + A$ with $|S| \le 3k - 4$. Then there exist $a_0 \in \ZZ$ and integers $d \ge 1$, $L \le |S| - k + 1$ such that every $a \in A$ has the form $a = a_0 + j d$ for some $0 \le j < L$. (Formalized as \code{freiman_3k_minus_4_integer}.)
+\end{theorem}
+
+The Lean proof normalizes $A$ by translating $\min(A)$ to $0$ and dividing by $g = \gcd(A - \min A)$, maps $A$ modulo $M = \max(A_{\mathrm{norm}})$ where $0$ and $M$ coalesce, and applies \code{kneser_zmod} in $\ZZ/M\ZZ$ to force $M \le |S| - k$, immediately yielding an arithmetic progression of length $L = M + 1 \le |S| - k + 1$ covering $A$.
+
+\section{Pillar 3: Ruzsa All-\texorpdfstring{$s$}{s} Modeling, Higher Additive Energies, and the Erd\H{o}s \#142 Bridge}
+
+In \code{InverseFrontier/RuzsaModelingAndEnergy.lean} ($1{,}236$ lines), we formalize the structural transfer layer connecting integer sets to cyclic groups and higher additive energies.
+
+\begin{theorem}[Ruzsa Modeling Lemma for All $s \ge 2$~\cite{Ruzsa1994}]
+Let $s \ge 2$, $q$ be prime, and $M \ge 1$. Let $A \subset \ZZ$ be nodup and $D \subset \ZZ$ contain every nonzero difference $\sum_{i=1}^s x_i - \sum_{i=1}^s y_i$ ($x_i,y_i \in A$) such that $q \nmid d$ for all $d \in D$ and $|D| < M$. Then there exist a subset $A' \subseteq A$ with $|A| \le s |A'|$ and a map $\varphi : \ZZ \to \{0,\dots,M-1\}$ that is a Freiman $s$-isomorphism from $A'$ into $\ZZ/M\ZZ$. (Formalized as \code{ruzsa_modeling_lemma_all_s}.)
+\end{theorem}
+
+Averaging over all $q - 1$ nonzero dilations $\lambda \in \{1,\dots,q-1\}$ yields a dilation $\lambda$ avoiding the bad modular collision set (since $|D| < M$ leaves at least one good dilation by pigeonhole), and partitioning $[0,q)$ into $s$ equal buckets produces a subset $A'$ of size $\ge |A|/s$ on which $\varphi(a) = ((\lambda a) \bmod q) \bmod M$ has no wraparound in $s$-fold sums.
+
+\begin{theorem}[Coprimality-Free Universal $k$-AP-Free Transfer]
+For every $k \ge 3$, every $s \ge k - 1$, and every modulus $M \ge 1$ (with \emph{no} requirement that $\gcd(M, (k-1)!) = 1$), if $\varphi : A' \to \ZZ/M\ZZ$ is a Freiman $s$-isomorphism and $A' \subset \ZZ$ contains no nontrivial $k$-AP, then $\varphi(A') \subseteq \ZZ/M\ZZ$ contains no nontrivial $k$-AP. (Formalized as \code{ruzsa_model_preserves_kAP_free}.)
+\end{theorem}
+
+\begin{proof}[Proof idea]
+Suppose $\varphi(a_0), \varphi(a_1), \dots, \varphi(a_{k-1})$ form a nontrivial $k$-AP in $\ZZ/M\ZZ$ with common step $\delta \not\equiv 0 \pmod M$. For each $0 \le j \le k - 3$, the $2$-term relation $\varphi(a_j) + \varphi(a_{j+2}) \equiv 2\varphi(a_{j+1}) \pmod M$ lifts via the Freiman $2$-isomorphism (embedded inside $s \ge 2$) to the integer identity $a_{j+2} - a_{j+1} = a_{j+1} - a_j = d \in \ZZ$. If $d = 0$, then $a_0 = a_1$, contradicting $\varphi(a_1) - \varphi(a_0) \equiv \delta \not\equiv 0$. Hence $a_0, \dots, a_{k-1}$ is a nontrivial integer $k$-AP in $A'$.
+\end{proof}
+
+\begin{theorem}[Katz--Koester Boost~\cite{KatzKoester2010} and Schoen--Shkredov Hierarchy~\cite{SchoenShkredov2013}]
+For every $m > 0$ and $A \subseteq \ZZ/m\ZZ$, defining $E_k(A) := \sum_{d \in \ZZ/m\ZZ} r_{A-A}(d)^k$:
+\begin{align*}
+  |(A \cap (A - d)) + A| &\;\le\; r_{(A+A)-(A+A)}(d) \qquad (\forall d), \\
+  |A|^4 &\;\le\; |A+A|\cdot E_2(A) \quad\text{and}\quad |A|^4 \;\le\; |A-A|\cdot E_2(A), \\
+  |A|^{2k} &\;\le\; |A-A|^{k-1} E_k(A) \qquad (\forall k \ge 1), \\
+  E_2(A)^2 &\;\le\; |A|^2 E_3(A), \qquad |A|^2 E_2(A) \;\le\; |A-A| E_3(A), \\
+  E_2(A)^2 &\;\le\; |A-A| E_4(A).
+\end{align*}
+(Formalized as \code{katz_koester_inclusion_and_energy_boost} and \code{shkredov_higher_energy_hierarchy}.)
+\end{theorem}
+
+Finally, the bridge theorem \code{erdos142_ruzsa_km_bridge_reduction} (tagged \code{REDUCTION_ONLY}) composes \code{ruzsa_modeling_lemma_all_s} ($s=2$) with \code{ruzsa_model_preserves_3ap_free} to show that any upper bound $B$ on $3$-AP-free subsets of $\ZZ/M\ZZ$ automatically yields $|A| \le 2B$ for every $3$-AP-free integer set $A$ with $|2A - 2A \setminus \{0\}| < M$.
+
+\section{Pillar 4: All-Prime Affine Ovals, Qvist Parity, and Positional-Game Phase Inversions}
+
+In \code{InverseFrontier/AffineOvalsAndPositionalGames.lean} ($2{,}160$ lines) and \code{InverseFrontier/GameCerts.lean} ($77$ lines), we pair universal finite geometry over $\AG(2,p) = \Fp^2$ with exact pure-kernel positional game theory.
+
+\subsection{All-Odd-Prime Affine Ovals and Qvist Tangent Parity}
+
+An \emph{arc} in $\AG(2,p)$ is a nodup list $K \subseteq \{0,\dots,p-1\}^2$ containing no three pairwise distinct collinear points (lying on a common affine line $ax + by \equiv c \pmod p$ with $(a,b)\not\equiv (0,0)$).
+
+\begin{theorem}[All-Odd-Prime Affine Ovals~\cite{Bose1947,Segre1955} and Qvist Tangent Parity~\cite{Qvist1952}]
+For every odd prime $p \ge 3$:
+\begin{enumerate}
+  \item \textbf{Exact Arc Number (\code{ag2p_exact_arc_number_all_odd_primes}):} There exists an arc $K \subseteq \AG(2,p)$ of size $p+1$, and every arc $K' \subseteq \AG(2,p)$ satisfies $|K'| \le p+1$.
+  \item \textbf{Qvist Tangent Parity (\code{qvist_tangent_parity_all_odd_primes}):} For every $(p+1)$-arc $K \subseteq \AG(2,p)$, every interior point $A \in K$ lies on a unique tangent line ($t(A)=1$, $s(A)=p$), and every exterior point $Y \in \AG(2,p)\setminus K$ satisfies $t(Y) + 2s(Y) = p + 1$ and hence $t(Y) \equiv 0 \pmod 2$.
+  \item \textbf{Characteristic-$2$ Contrast (\code{ag2_2_hyperoval}):} In $\AG(2,2)$, all $4$ points form a $4$-arc ($\mathrm{arc}(\AG(2,2)) = 4 = p+2$).
+\end{enumerate}
+\end{theorem}
+
+The lower bound constructs a quadratic non-residue $d \in \{1,\dots,p-1\}$ by elementary pigeonhole on the $(p-1)/2$ nonzero squares, then parameterizes the conic $x^2 - d y^2 \equiv 1 \pmod p$ via $P(t) = \bigl((1+dt^2)(1-dt^2)^{-1},\, 2t(1-dt^2)^{-1}\bigr)$ ($0 \le t < p$) together with $P_\infty = (p-1, 0)$. Because $d$ is a non-residue, every line $ax+by\equiv c$ eliminates into a non-degenerate quadratic with leading coefficient $b^2 - d a^2 \not\equiv 0 \pmod p$ (or $x^2 \equiv 1+dy^2$ when $a=0$), admitting at most $2$ roots. The upper bound observes that a hypothetical $(p+2)$-arc forces every line through every $A \in K$ to be a secant, so an exterior point $Y \notin K$ (which exists since $p^2 > p+2$ for $p\ge 3$) has $t(Y) = 0$, giving $2s(Y) = p+2$, contradicting odd $p$.
+
+\subsection{Combinatorial Pairing Strategy Theorem and Pure-Kernel Phase Inversions}
+
+We define Maker--Breaker games on $\{0,\dots,N-1\}$ with winning-line family $\mathcal{F}$ via inductive alternating game predicates \code{MakerWinsFrom} and \code{BreakerWinsFrom}, proving mutual exclusion (\code{maker_breaker_exclusive}, zero axioms!), a general automorphism transfer lemma (\code{makerWinsFrom_map_bij}), and the Hales--Jewett / Beck pairing theorem~\cite{HalesJewett1963,Beck2008}:
+
+\begin{theorem}[Combinatorial Pairing Strategy Theorem]
+If $M \cap B = \emptyset$ and there exists a list of pairwise-disjoint unclaimed pairs $\{(u_i,v_i)\}$ in $\{0,\dots,N-1\}$ such that every winning line $L \in \mathcal{F}$ either already intersects $B$ or contains some pair $\{u_i,v_i\}$, then \code{BreakerWinsFrom} holds from $(M,B)$ regardless of whose turn it is. (Formalized as \code{breakerWins_of_pairing}.)
+\end{theorem}
+
+Combining pairing leaves for Breaker with double-threat leaves for Maker compresses all $14$ exact positional-game proofs across $18$ certificates into only $578$ total tree nodes ($14.7$\,KB in \code{GameCerts.lean}), checked purely in the Lean kernel via the structurally recursive checkers \code{checkMakerCert} and \code{checkBreakerCert} with \emph{zero} \code{native_decide}.
+
+\begin{theorem}[Exact Positional-Game Thresholds and Triple Phase Inversion]
+Let $\mathcal{O}_N(P) := \{\{a + d\cdot x \bmod N : x \in P\} : a \in \ZZ/N\ZZ,\, 1 \le d < N,\, |\text{set}|=|P|\}$ denote the affine orbit of a pattern $P$ in $\ZZ/N\ZZ$. Then:
+\begin{enumerate}
+  \item \textbf{Integer $3$-AP Breaker-first threshold (\code{mb_3ap_breaker_first_exact_10}):} $M_{\mathrm{BF}}(3) = 10$ (Breaker wins BF on $\{0,\dots,8\}$; Maker wins BF on $\{0,\dots,9\}$).
+  \item \textbf{Cyclic $4$-AP non-monotonic BF inversion (\code{mb_4ap_cyclic_nonmonotonic_inversion_z7_z8_z9}):} Breaker wins BF on $\mathcal{O}_7(\{0,1,2,3\})$ ($21$ lines), \emph{Maker} wins BF on $\mathcal{O}_8(\{0,1,2,3\})$ (only $18$ lines), and \emph{Breaker} wins BF again on $\mathcal{O}_9(\{0,1,2,3\})$ ($27$ lines).
+  \item \textbf{Triple phase inversion and $\ZZ/8\ZZ$ density paradox (\code{mb_fano_skewed_vs_4ap_triple_phase_inversion}):} Comparing $4$-APs $P_0=\{0,1,2,3\}$ against the Fano-complement skewed pattern $P_1=\{0,1,2,4\}$:
+    \begin{itemize}
+      \item On $\ZZ/7\ZZ$ (MF flip): Maker wins MF on $\mathcal{O}_7(P_0)$ ($21$ lines), while Breaker wins MF on $\mathcal{O}_7(P_1)$ ($14$ lines).
+      \item On $\ZZ/8\ZZ$ (\emph{density-paradox double flip}): Maker wins \emph{going second} (BF) on $\mathcal{O}_8(P_0)$ ($18$ lines), yet Breaker wins \emph{going second} (MF) on $\mathcal{O}_8(P_1)$ despite $32$ winning lines ($1.78\times$ denser!), via the single-node antipodal pairing $\{(0,4),(1,5),(2,6),(3,7)\}$ covering all $32$ lines.
+      \item On $\ZZ/9\ZZ$ (BF flip): Breaker wins BF on $\mathcal{O}_9(P_0)$ ($27$ lines), while Maker wins BF on $\mathcal{O}_9(P_1)$ ($54$ lines).
+    \end{itemize}
+  \item \textbf{$3$-AP affine vs.\ cyclic contrast (\code{mb_3ap_f3sq_and_cyclic_exact}):} Maker wins both MF and BF on the $12$ affine lines of $\FF_3^2$ and wins BF on $\ZZ/7\ZZ$, whereas on $\ZZ/5\ZZ$ Maker wins MF and Breaker wins BF.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{All $14$ pure-kernel positional games verified in Pillar~4B (zero \code{native_decide}).}
+\label{tab:games}
+\footnotesize
+\begin{tabular}{@{}lrrccr@{}}
+\toprule
+Game & Board $N$ & Lines $|\mathcal{F}|$ & Turn & Winner & Cert.\ Nodes \\
+\midrule
+Integer $3$-AP & $9$ & $16$ & BF & Breaker & $18$ \\
+Integer $3$-AP & $10$ & $20$ & BF & Maker & $5\times 18$ (+ refl.) \\
+$\ZZ/7\ZZ$ $4$-AP $\{0,1,2,3\}$ & $7$ & $21$ & MF / BF & Maker / Breaker & $62$ / $2$ \\
+$\ZZ/8\ZZ$ $4$-AP $\{0,1,2,3\}$ & $8$ & $18$ & BF & \textbf{Maker} & $62$ (+ trans.) \\
+$\ZZ/9\ZZ$ $4$-AP $\{0,1,2,3\}$ & $9$ & $27$ & BF & \textbf{Breaker} & $18$ \\
+$\ZZ/7\ZZ$ Skewed $\{0,1,2,4\}$ & $7$ & $14$ & MF & Breaker & $15$ \\
+$\ZZ/8\ZZ$ Skewed $\{0,1,2,4\}$ & $8$ & $32$ & MF & \textbf{Breaker} (pairing) & \textbf{$1$} \\
+$\ZZ/9\ZZ$ Skewed $\{0,1,2,4\}$ & $9$ & $54$ & BF & \textbf{Maker} & $86$ (+ trans.) \\
+$\FF_3^2$ Affine $3$-AP & $9$ & $12$ & MF / BF & Maker / Maker & $114$ / $86$ (+ trans.) \\
+$\ZZ/5\ZZ$ $3$-AP & $5$ & $10$ & MF / BF & Maker / Breaker & $10$ / $2$ \\
+$\ZZ/7\ZZ$ $3$-AP & $7$ & $21$ & BF & Maker & $12$ (+ trans.) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Sharp Boundary Controls, Verification Architecture, and Path Toward Erd\H{o}s \#142}
+
+\subsection{Six Margin-\texorpdfstring{$1$}{1} Sharpness Counterexamples}
+
+In \code{InverseFrontier/NonVacuityAndControls.lean}, we formally verify that the governing hypotheses across all four pillars are sharp by exact margin~$1$:
+\begin{itemize}
+  \item \code{control_vosper_sharp_p_minus_1}: On $\ZZ/7\ZZ$, $A=\{0,1,3\}$ and $B=\{0,1,2,4\}$ have $|A+B|=6=p-1=|A|+|B|-1$, yet $A$ is not an arithmetic progression.
+  \item \code{control_freiman_sharp_3k_minus_3}: On $\ZZ$, $A=[0,1,2,10]$ ($k=4$) has $|A+A|=9=3k-3$, yet $A$ cannot be covered by any AP of length $\le |A+A|-k+1=6$.
+  \item \code{control_chevalley_warning_degree_sharp}: Over $\FF_3^2$, $x_0^2+x_1^2$ has degree $2=n$ and unique root $(0,0)$ (root count $1$, not divisible by $3$).
+  \item \code{control_erdos_heilbronn_tight}: On $\ZZ/7\ZZ$, $A=[0,1,2]$ achieves exact equality $|A \hat{+} A| = 3 = 2|A|-3$.
+  \item \code{control_egz_tight_2n_minus_2}: For \emph{every} $n \ge 2$, the sequence $0^{n-1}1^{n-1}$ of length $2n-2$ has no length-$n$ sublist whose sum is divisible by $n$.
+  \item \code{ag2_2_hyperoval}: $\AG(2,2)$ contains a $4$-arc ($p+2$), proving the odd-prime restriction $p\ge 3$ in $\mathrm{arc}(\AG(2,p))=p+1$ is exact.
+\end{itemize}
+
+\subsection{Six-Layer Verification Bar}
+
+Every Lean module builds under \code{v4.36.0} with \code{autoImplicit = false} and \code{warningAsError = true}, with zero Mathlib dependencies. Every module passes fresh independent kernel replay via \code{lake env leanchecker --fresh}. All $40$ audited declarations in \code{VerifyAxioms.lean} depend strictly on the standard axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound} (with \code{maker_breaker_exclusive} using zero axioms and both \code{ruzsa_model_preserves_kAP_free} and \code{egz_2n_minus_2_all_n_sharp} strictly choice-free inside \code{[propext, Quot.sound]}). An independent Python~3 oracle (\code{scripts/verify_inverse_frontier.py}) self-audits its own AST for zero floating-point literals and zero \code{ast.Div} nodes, independently re-checks all four pillars and all six boundary controls, and confirms live non-zero kernel rejection of both \code{sorry} and false (\code{1 = 2}) tamper probes.
+
+\subsection{Will This Help Solve Erd\H{o}s Problem \#142? Honest Roadmap}
+
+Solving Erd\H{o}s Problem \#142 requires closing the vast chasm between Behrend/Rankin lower bounds and Kelley--Meka / Leng--Sah--Sawhney upper bounds:
+\[
+  N \exp\bigl(-c_1\sqrt{\log N}\bigr) \;\lesssim\; r_3(N) \;\lesssim\; N \exp\bigl(-c_2 (\log N)^{1/12}\bigr).
+\]
+Formalizing the four structural pillars here does \emph{not} by itself bridge that analytic gap, because no finite-group inverse theorem or positional game resolves the asymptotic exponent in $\exp(-c(\log N)^{\alpha})$. However, it establishes four concrete, reusable, machine-checked building blocks that sit directly on the critical path of modern progression-free proofs:
+\begin{enumerate}
+  \item \textbf{Formal Ruzsa Modeling Infrastructure (Pillar~3):} Every modern $r_k(N)$ upper bound (Roth, Bourgain, Bloom--Sisask, Kelley--Meka~\cite{KelleyMeka2023}, Leng--Sah--Sawhney~\cite{LengSahSawhney2024}) begins by transferring a dense $k$-AP-free subset of $\{1,\dots,N\}$ into a cyclic group $\ZZ/M\ZZ$ via Ruzsa modeling and bounding higher additive energies $E_k(A)$ via Katz--Koester and Schoen--Shkredov. Both halves are now completely mechanized without Mathlib, with \code{erdos142_ruzsa_km_bridge_reduction} isolating the exact remaining analytic target.
+  \item \textbf{Inverse Structure Beyond Small Doubling (Pillar~2):} Freiman's $3k-4$, Vosper, Pollard, and Kneser supply the exact structural base cases for Freiman--Ruzsa / Marton PFR density-increment iterations.
+  \item \textbf{Algebraic Non-Vanishing and Finite-Field Obstructions (Pillars~1 and~4A):} The multivariate Combinatorial Nullstellensatz, Chevalley--Warning, and all-prime affine oval barriers formalize the exact polynomial-method and finite-geometric toolkit used to prove sharp extremal upper bounds over $\Fp^n$.
+  \item \textbf{Diagnostic Separation of Hypergraph Density vs.\ Algebraic Correlation (Pillar~4B):} The $\ZZ/8\ZZ$ density paradox ($32$ skewed lines broken by $4$ antipodal pairs while $18$ $4$-AP lines force a Maker second-player win) provides a clean, kernel-verified witness showing why raw line-count density fails to predict progression forcing unless subgroup/coset correlations (here the order-$2$ subgroup $\{0,4\} \subset \ZZ/8\ZZ$) are accounted for---precisely the same structural phenomenon underlying Bohr-set and subgroup obstructions in Erd\H{o}s \#142.
+\end{enumerate}
+
+The concrete next milestones toward formalizing and extending the analytic frontier of Erd\H{o}s \#142 are: (a)~mechanizing the Kelley--Meka sifting / almost-periodicity step on $\ZZ/M\ZZ$ to discharge the \code{h_cyclic_bound} hypothesis of \code{erdos142_ruzsa_km_bridge_reduction} with explicit constants; (b)~extending \code{kneser_zmod} and Freiman $3k-4$ to quantitative Marton--Ruzsa PFR over $\ZZ$ and $\FF_p^n$; and (c)~combining Schoen--Shkredov higher-energy hierarchies with Gowers $U^{k-1}$ inverse theorems for $k \ge 4$.
+
+\FloatBarrier
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

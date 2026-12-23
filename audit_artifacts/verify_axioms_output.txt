@@ -1,0 +1,70 @@
+'Solution.solve_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_all_inverse_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseFrontier.NullstellensatzCW.multivariate_combinatorial_nullstellensatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InverseFrontier.NullstellensatzCW.cauchy_davenport_via_nullstellensatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InverseFrontier.NullstellensatzCW.erdos_heilbronn_distinct_sets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InverseFrontier.NullstellensatzCW.erdos_heilbronn_restricted_sumset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InverseFrontier.NullstellensatzCW.chevalley_warning_count_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InverseFrontier.NullstellensatzCW.chevalley_warning_all_degree_system' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InverseFrontier.NullstellensatzCW.erdos_ginzburg_ziv_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseFrontier.NullstellensatzCW.erdos_ginzburg_ziv_all_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseFrontier.FreimanVosperPollard.pollard_t_fold_sumset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseFrontier.FreimanVosperPollard.cauchy_davenport_zmod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseFrontier.FreimanVosperPollard.vosper_inverse_cauchy_davenport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InverseFrontier.FreimanVosperPollard.kneser_zmod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseFrontier.FreimanVosperPollard.freiman_3k_minus_4_integer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InverseFrontier.RuzsaModelingAndEnergy.ruzsa_modeling_lemma_all_s' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InverseFrontier.RuzsaModelingAndEnergy.ruzsa_model_preserves_3ap_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InverseFrontier.RuzsaModelingAndEnergy.ruzsa_model_preserves_kAP_free' depends on axioms: [propext, Quot.sound]
+'InverseFrontier.RuzsaModelingAndEnergy.katz_koester_inclusion_and_energy_boost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InverseFrontier.RuzsaModelingAndEnergy.shkredov_higher_energy_hierarchy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InverseFrontier.RuzsaModelingAndEnergy.erdos142_ruzsa_km_bridge_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InverseFrontier.ag2p_exact_arc_number_all_odd_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseFrontier.qvist_tangent_parity_all_odd_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseFrontier.ag2_2_hyperoval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseFrontier.maker_breaker_exclusive' does not depend on any axioms
+'InverseFrontier.breakerWins_of_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseFrontier.mb_3ap_breaker_first_exact_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseFrontier.mb_4ap_cyclic_nonmonotonic_inversion_z7_z8_z9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InverseFrontier.mb_fano_skewed_vs_4ap_triple_phase_inversion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InverseFrontier.mb_3ap_f3sq_and_cyclic_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.NonVacuity.all_four_pillars_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.AdversarialTests.vosper_p_minus_1_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.AdversarialTests.freiman_3k_minus_3_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.AdversarialTests.chevalley_warning_deg_eq_n_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.AdversarialTests.erdos_heilbronn_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.AdversarialTests.egz_2n_minus_2_all_n_sharp' depends on axioms: [propext, Quot.sound]
+'Solution.AdversarialTests.ag2_2_char2_hyperoval_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]

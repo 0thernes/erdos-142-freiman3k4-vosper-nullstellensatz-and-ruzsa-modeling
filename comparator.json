@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "project": "erdos-142-freiman3k4-vosper-nullstellensatz-and-ruzsa-modeling",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbid_native_decide": true,
+  "forbid_sorry": true,
+  "forbid_custom_axioms": true,
+  "leanchecker_fresh": true
+}

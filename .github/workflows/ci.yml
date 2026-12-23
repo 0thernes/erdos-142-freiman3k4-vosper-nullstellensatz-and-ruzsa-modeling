@@ -1,0 +1,76 @@
+name: Lean 4 Kernel, leanchecker & Zero-Float Oracle Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Zero-Mathlib Lean 4.36.0 + leanchecker --fresh + Axiom Audit + Tamper-Tested Oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify SHA-256 manifest (CHECKSUMS.sha256)
+        run: sha256sum -c CHECKSUMS.sha256
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install elan & Lean v4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+
+      - name: Build complete zero-Mathlib Lean 4 suite (InverseFrontier, Challenge, Solution)
+        run: lake build InverseFrontier Challenge Solution
+
+      - name: Fresh independent kernel replay via leanchecker --fresh (all modules)
+        run: |
+          for mod in \
+            InverseFrontier.Core \
+            InverseFrontier.NullstellensatzCW \
+            InverseFrontier.FreimanVosperPollard \
+            InverseFrontier.RuzsaModelingAndEnergy \
+            InverseFrontier.GameCerts \
+            InverseFrontier.AffineOvalsAndPositionalGames \
+            InverseFrontier.NonVacuityAndControls \
+            InverseFrontier \
+            Challenge \
+            Solution; do
+            echo "[leanchecker --fresh] $mod"
+            lake env leanchecker --fresh "$mod"
+          done
+
+      - name: Audit VerifyAxioms.lean (strict standard axioms only, zero sorryAx/ofReduceBool/trustCompiler)
+        run: |
+          lake env lean VerifyAxioms.lean > /tmp/verify_axioms_ci.txt 2>&1
+          cat /tmp/verify_axioms_ci.txt
+          python3 - << 'PY'
+          import re
+          txt = open("/tmp/verify_axioms_ci.txt", encoding="utf-8").read()
+          lines = [l.strip() for l in txt.splitlines() if "depends on axioms:" in l or "does not depend on any axioms" in l]
+          print(f"Audited {len(lines)} declarations.")
+          assert len(lines) >= 40, f"Expected >= 40 audited declarations, got {len(lines)}"
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for m in re.finditer(r"depends on axioms:\s*\[([^\]]+)\]", txt, re.S):
+              axs = {a.strip() for a in m.group(1).split(",") if a.strip()}
+              bad = axs - allowed
+              assert not bad, f"Disallowed axioms found: {bad}"
+          for banned in ("sorryAx", "ofReduceBool", "trustCompiler"):
+              assert banned not in txt, f"Banned axiom token found: {banned}"
+          print("AXIOM_AUDIT_PASS")
+          PY
+
+      - name: Run AST-audited zero-float zero-Div Python oracle & live Lean tamper rejection
+        run: python3 scripts/verify_inverse_frontier.py --tamper-test

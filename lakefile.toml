@@ -1,0 +1,19 @@
+name = "erdos-142-freiman3k4-vosper-nullstellensatz-and-ruzsa-modeling"
+version = "1.0.0"
+defaultTargets = ["InverseFrontier", "Solution", "VerifyAxioms"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "InverseFrontier"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "VerifyAxioms"

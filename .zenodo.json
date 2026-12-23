@@ -1,0 +1,31 @@
+{
+  "title": "Multivariate Combinatorial Nullstellensatz, Chevalley-Warning, Erdős-Ginzburg-Ziv, Pollard-Vosper-Kneser-Freiman 3k-4, Ruzsa All-s Modeling, Katz-Koester-Shkredov Energy, All-Prime Affine Ovals, and Positional-Game Phase Inversions in Zero-Mathlib Lean 4",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Self-contained, zero-Mathlib Lean 4 (v4.36.0) formalization (11 files, 12,619 lines, 314 theorems, 448 total declarations, 40/40 audited flagship & control declarations strictly within [propext, Classical.choice, Quot.sound], zero sorry, zero admit, zero native_decide) across four pillars surrounding Erdős Problem #142 (which remains OPEN WORLDWIDE): (1) Multivariate Combinatorial Nullstellensatz, Cauchy-Davenport, Erdős-Heilbronn, Chevalley-Warning, and all-n Erdős-Ginzburg-Ziv; (2) Pollard t-fold sumset theorem, Vosper inverse Cauchy-Davenport, Kneser cyclic sumset theorem (DeVos convergent descent), and Freiman 3k-4 theorem over Z; (3) Ruzsa all-s modeling lemma, universal k-AP-free transfer, Katz-Koester energy boost, Schoen-Shkredov higher-energy hierarchy, and explicit REDUCTION_ONLY Ruzsa-KM bridge; (4) all-odd-prime affine ovals arc(AG(2,p))=p+1, Qvist tangent parity, AG(2,2) hyperoval contrast, Hales-Jewett/Beck Pairing Strategy Theorem, and pure-kernel positional-game phase inversions (M_BF(3)=10, cyclic 4-AP 7->8->9 non-monotonicity, and Z/7Z-Z/8Z-Z/9Z Fano-skewed vs 4-AP triple phase inversion & density paradox). Not peer reviewed; AI-assisted formalization and manuscript preparation.",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, Washington, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "version": "1.0.0",
+  "keywords": [
+    "Erdős Problem 142",
+    "Combinatorial Nullstellensatz",
+    "Chevalley-Warning",
+    "Erdős-Ginzburg-Ziv",
+    "Vosper theorem",
+    "Kneser theorem",
+    "Freiman 3k-4 theorem",
+    "Ruzsa modeling lemma",
+    "Schoen-Shkredov higher energy",
+    "Affine ovals",
+    "Positional games",
+    "Lean 4"
+  ],
+  "notes": "Not peer reviewed. AI-assisted formalization and exposition; independently machine-checked by Lean v4.36.0, leanchecker --fresh, and an AST-audited zero-float Python oracle with live tamper rejection. Erdős Problem #142 ($10,000) remains open worldwide."
+}
